@@ -448,6 +448,10 @@ def login(sb):
         log("❌ 账号被封禁 (suspended): %s" % url)
     else:
         log("❌ 登录失败: %s" % url)
+    try:
+        log("🔎 登录页文字: %s" % " ".join((sb.get_text("body") or "").split())[:500])
+    except Exception:
+        pass
     return False
 
 
@@ -590,9 +594,16 @@ def main():
                     log("ℹ️ COOKIE 已失效，回退账号密码登录")
 
             if not logged_in:
-                if not login(sb):
+                for attempt in range(1, 4):
+                    if login(sb):
+                        logged_in = True
+                        break
+                    log("⚠️ 第 %d 次登录失败" % attempt)
+                    if attempt < 3:
+                        time.sleep(20)
+                if not logged_in:
                     shot(sb, "login-failed-final")
-                    tg_send("❌", "登录失败", ["🔗 %s" % BASE_URL])
+                    tg_send("❌", "登录失败（已重试 3 次）", ["🔗 %s" % BASE_URL])
                     return 1
                 save_state(sb)
             else:
