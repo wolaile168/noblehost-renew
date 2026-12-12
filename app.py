@@ -637,6 +637,11 @@ def main():
 
             if not todo:
                 log("ℹ️ 所有服务器都未到续期时间，本次不续期")
+                tg_send("ℹ️", "未到续期时间", [
+                    "🖥️ %s %s\n   到期: %s (剩余 %s)" % (
+                        s["id"], s.get("name") or "", fmt_dt(s["sec"]), fmt_rem(s["sec"]))
+                    for s in servers
+                ])
                 return 0
 
             if DRY_RUN:
