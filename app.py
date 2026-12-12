@@ -670,7 +670,7 @@ def main():
                 if new_sec is not None:
                     write_due(new_sec, "续期后")
                 delta = None if (old_sec is None or new_sec is None) else new_sec - old_sec
-                if delta is not None and delta < 6 * 86400:
+                if new_sec is not None and new_sec < 6 * 86400:
                     ok = False
                     shot(sb, "renew-not-effective-%s" % sid)
                     log("❌ %s 续期未生效（%s -> %s）" % (sid, fmt_rem(old_sec), fmt_rem(new_sec)))
