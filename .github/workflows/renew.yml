@@ -2,7 +2,7 @@ name: NobleHost Auto Renew
 
 on:
   schedule:
-  - cron: '30 22 */3 * *'  # 每 3 天 UTC 22:30（北京次日 06:30）检查一次，剩余不足 96 小时才续期
+  - cron: '30 22 * * 0,2,4,6'  # 每 3 天 UTC 22:30（北京次日 06:30）检查一次，剩余不足 96 小时才续期
   workflow_dispatch:
     inputs:
       dry_run:
