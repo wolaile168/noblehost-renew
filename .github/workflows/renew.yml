@@ -1,8 +1,8 @@
 name: NobleHost Auto Renew
 
 on:
-  schedule:
-  - cron: '30 22 * * 0,2,4,6'  # 每 3 天 UTC 22:30（北京次日 06:30）检查一次，剩余不足 96 小时才续期
+  repository_dispatch:
+    types: [noblehost-renew]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -22,7 +22,6 @@ jobs:
   Renew-NobleHost:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-
     steps:
     - uses: actions/checkout@v6
 
@@ -70,7 +69,7 @@ jobs:
         if-no-files-found: ignore
         retention-days: 7
 
-    - name: 🔑 回写登录态到 COOKIE
+    - name: 🍪 回写 COOKIE Secret（刷新登录态）
       if: always()
       continue-on-error: true
       env:
